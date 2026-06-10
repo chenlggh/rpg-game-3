@@ -1,5 +1,7 @@
 extends "res://scripts/world/interactables/interactable.gd"
 
+var dialogue_lines: PackedStringArray = PackedStringArray()
+
 func _game_state():
 	return get_node_or_null("/root/GameState")
 
@@ -9,4 +11,5 @@ func interact() -> void:
 		return
 	if game_state.quests.main_stage == "field_open":
 		game_state.quests.mark_relic_found()
-		game_state.world_message = "The relic hums with ruin-light. The sealed doorway opens ahead."
+		dialogue_lines = game_state.relic_discovery_lines()
+		game_state.world_message = dialogue_lines[2]

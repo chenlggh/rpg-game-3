@@ -10,5 +10,5 @@ func interact() -> void:
 	if game_state == null:
 		return
 	game_state.pending_battle_enemy_id = enemy_id
-	game_state.world_message = "A %s rushes in from the wilds." % enemy_id.capitalize()
+	game_state.world_message = game_state.battle_intro_text(enemy_id)
 	get_tree().change_scene_to_file("res://scenes/battle/battle.tscn")

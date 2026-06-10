@@ -20,6 +20,11 @@ func run(root = null) -> Array[String]:
 		failures.append("expected relic to unlock dungeon")
 	if game_state.quests.objective_text() != "Enter the ruin and defeat the source of the corruption.":
 		failures.append("expected dungeon objective text after relic discovery")
+	var relic_lines: PackedStringArray = game_state.relic_discovery_lines()
+	if relic_lines.size() != 3:
+		failures.append("expected relic discovery to provide three story lines")
+	if relic_lines[1] != "A cold answer rises from beyond the sealed stones.":
+		failures.append("expected relic discovery middle line to foreshadow the boss")
 
 	game_state.quests.mark_boss_defeated()
 	if game_state.quests.main_stage != "return_to_village":

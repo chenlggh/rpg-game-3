@@ -54,12 +54,39 @@ func opening_guidance_text() -> String:
 func opening_intro_lines() -> PackedStringArray:
 	return PackedStringArray([
 		"Sunmeadow has felt strange since the old ruin began to glow again.",
-		"Speak with the chief, gather clues, and follow the trail east."
+		"Speak with the chief, gather clues, and follow the trail east.",
+		"Take what aid you can in the village before you follow the trail east."
 	])
+
+func relic_discovery_lines() -> PackedStringArray:
+	return PackedStringArray([
+		"The relic wakes with a low, silver pulse beneath your hand.",
+		"A cold answer rises from beyond the sealed stones.",
+		"The ruin door yields at last. Whatever leads the corruption is waiting below."
+	])
+
+func battle_intro_text(enemy_id: String) -> String:
+	match enemy_id:
+		"warden":
+			return "A deep bell-note rolls through the ruin. The Warden is awake."
+		"wolf":
+			return "Brush snaps nearby as the dusk wolf circles in."
+		"slime":
+			return "A slick shape shudders free of the wet grass."
+		"sprite":
+			return "Light twists sharply as a wild sprite darts into view."
+		_:
+			return "Something hostile steps into your path."
 
 func ending_summary_lines() -> PackedStringArray:
 	return PackedStringArray([
 		"The ruin is quiet, and Sunmeadow can rest again.",
-		"Level %d  Gold %d  Weapon %s" % [player.level, player.gold, player.weapon_name],
-		"Charm %s  Side quests %d/2" % [player.accessory_name, int(quests.side_herb_done) + int(quests.side_charm_done)]
+		"Level %d   Gold %d" % [player.level, player.gold],
+		"Boss defeated  %s   Side quests %d/2" % [_yes_no(quests.boss_defeated), int(quests.side_herb_done) + int(quests.side_charm_done)],
+		"Weapon %s   Charm %s" % [player.weapon_name, player.accessory_name]
 	])
+
+func _yes_no(value: bool) -> String:
+	if value:
+		return "Yes"
+	return "No"

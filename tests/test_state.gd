@@ -28,6 +28,13 @@ func run(root = null) -> Array[String]:
 		failures.append("expected new game spawn marker to be start")
 	if game_state.world_message != "The village chief is waiting by the square. Press E near villagers and markers to interact.":
 		failures.append("expected new game to set opening guidance message")
+	var intro_lines: PackedStringArray = game_state.opening_intro_lines()
+	if intro_lines.size() != 3:
+		failures.append("expected opening intro to contain three lines")
+	if intro_lines[2] != "Take what aid you can in the village before you follow the trail east.":
+		failures.append("expected opening intro to include travel guidance")
+	if game_state.battle_intro_text("warden") != "A deep bell-note rolls through the ruin. The Warden is awake.":
+		failures.append("expected boss warning text for warden encounter")
 	if root != null:
 		game_state.free()
 

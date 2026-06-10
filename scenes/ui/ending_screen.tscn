@@ -46,13 +46,13 @@ unique_name_in_owner = true
 offset_left = 28.0
 offset_top = 146.0
 offset_right = 468.0
-offset_bottom = 220.0
+offset_bottom = 232.0
 autowrap_mode = 2
 
 [node name="ReturnButton" type="Button" parent="Panel"]
 unique_name_in_owner = true
 offset_left = 28.0
-offset_top = 236.0
+offset_top = 246.0
 offset_right = 468.0
-offset_bottom = 276.0
+offset_bottom = 286.0
 text = "Return to Title"

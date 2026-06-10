@@ -27,11 +27,19 @@ func run(root = null) -> Array[String]:
 	game_state.game_completed = true
 	game_state.player.level = 2
 	game_state.player.gold = 58
+	game_state.player.weapon_name = "Traveler Sword"
+	game_state.player.accessory_name = "Bright Charm"
+	game_state.quests.complete_side_herb()
+	game_state.quests.complete_side_charm()
 	var ending_summary := game_state.ending_summary_lines()
 	if ending_summary[0] != "The ruin is quiet, and Sunmeadow can rest again.":
 		failures.append("expected ending summary opening line")
 	if "Level 2" not in ending_summary[1]:
 		failures.append("expected ending summary to mention player level")
+	if ending_summary[2] != "Boss defeated  Yes   Side quests 2/2":
+		failures.append("expected ending summary to mention boss and side quest completion")
+	if ending_summary[3] != "Weapon Traveler Sword   Charm Bright Charm":
+		failures.append("expected ending summary to mention equipment summary")
 	if root != null:
 		save_manager.free()
 		game_state.free()
