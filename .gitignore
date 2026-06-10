@@ -1,0 +1,4 @@
+.godot/
+*.import
+godot-out.log
+godot-err.log

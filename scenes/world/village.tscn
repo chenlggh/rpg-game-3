@@ -1,0 +1,195 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/world/world_controller.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://scenes/ui/dialogue_box.tscn" id="3"]
+[ext_resource type="Script" path="res://scripts/world/player_controller.gd" id="4"]
+[ext_resource type="Script" path="res://scripts/world/interactables/npc_interactable.gd" id="5"]
+[ext_resource type="Script" path="res://scripts/world/interactables/scene_exit.gd" id="6"]
+
+[node name="Village" type="Node2D"]
+script = ExtResource("1")
+
+[node name="Ground" type="ColorRect" parent="."]
+offset_right = 960.0
+offset_bottom = 540.0
+color = Color(0.56, 0.74, 0.52, 1)
+
+[node name="VillageRoad" type="ColorRect" parent="."]
+offset_top = 238.0
+offset_right = 960.0
+offset_bottom = 354.0
+color = Color(0.63, 0.54, 0.39, 1)
+
+[node name="NorthGrass" type="ColorRect" parent="."]
+offset_right = 960.0
+offset_bottom = 210.0
+color = Color(0.52, 0.69, 0.47, 1)
+
+[node name="HouseWest" type="ColorRect" parent="."]
+offset_left = 76.0
+offset_top = 90.0
+offset_right = 210.0
+offset_bottom = 180.0
+color = Color(0.78, 0.66, 0.49, 1)
+
+[node name="RoofWest" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(62, 92, 143, 42, 224, 92)
+color = Color(0.54, 0.23, 0.2, 1)
+
+[node name="HouseCenter" type="ColorRect" parent="."]
+offset_left = 276.0
+offset_top = 84.0
+offset_right = 430.0
+offset_bottom = 184.0
+color = Color(0.8, 0.68, 0.52, 1)
+
+[node name="RoofCenter" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(260, 86, 353, 28, 446, 86)
+color = Color(0.48, 0.22, 0.19, 1)
+
+[node name="HouseEast" type="ColorRect" parent="."]
+offset_left = 590.0
+offset_top = 96.0
+offset_right = 736.0
+offset_bottom = 192.0
+color = Color(0.76, 0.64, 0.5, 1)
+
+[node name="RoofEast" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(574, 98, 663, 40, 752, 98)
+color = Color(0.47, 0.22, 0.18, 1)
+
+[node name="Well" type="ColorRect" parent="."]
+offset_left = 470.0
+offset_top = 250.0
+offset_right = 522.0
+offset_bottom = 304.0
+color = Color(0.45, 0.49, 0.53, 1)
+
+[node name="VillageTitle" type="Label" parent="."]
+offset_left = 32.0
+offset_top = 20.0
+offset_right = 240.0
+offset_bottom = 48.0
+text = "Sunmeadow Village"
+
+[node name="TreeWest" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 18, -34, 38, 0)
+color = Color(0.23, 0.45, 0.21, 1)
+position = Vector2(808, 120)
+
+[node name="TreeMid" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 18, -34, 38, 0)
+color = Color(0.22, 0.48, 0.24, 1)
+position = Vector2(848, 150)
+
+[node name="TreeEast" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 18, -34, 38, 0)
+color = Color(0.25, 0.42, 0.2, 1)
+position = Vector2(884, 114)
+
+[node name="GateBanner" type="ColorRect" parent="."]
+offset_left = 794.0
+offset_top = 216.0
+offset_right = 846.0
+offset_bottom = 238.0
+color = Color(0.2, 0.31, 0.17, 1)
+
+[node name="Player" type="CharacterBody2D" parent="."]
+position = Vector2(120, 300)
+script = ExtResource("4")
+
+[node name="Body" type="Polygon2D" parent="Player"]
+polygon = PackedVector2Array(-12, -14, 12, -14, 12, 14, -12, 14)
+color = Color(0.24, 0.35, 0.78, 1)
+
+[node name="Chief" type="Area2D" parent="."]
+position = Vector2(320, 250)
+script = ExtResource("5")
+dialogue_lines = PackedStringArray("The forest light has changed.", "Please investigate the ruins for us.")
+starts_main_quest = true
+prompt_text = "Talk to the chief"
+
+[node name="Marker" type="Polygon2D" parent="Chief"]
+polygon = PackedVector2Array(-10, -10, 10, -10, 10, 10, -10, 10)
+color = Color(0.82, 0.44, 0.26, 1)
+
+[node name="Scout" type="Area2D" parent="."]
+position = Vector2(500, 200)
+script = ExtResource("5")
+dialogue_lines = PackedStringArray("Tracks lead east.", "Beyond the field you will find the old stones.")
+completes_village_clues = true
+prompt_text = "Ask the scout"
+
+[node name="Marker" type="Polygon2D" parent="Scout"]
+polygon = PackedVector2Array(-10, -10, 10, -10, 10, 10, -10, 10)
+color = Color(0.88, 0.75, 0.33, 1)
+
+[node name="ReturnNPC" type="Area2D" parent="."]
+position = Vector2(420, 360)
+script = ExtResource("5")
+dialogue_lines = PackedStringArray("You made it back.", "The village owes you a great deal.")
+completes_main_quest = true
+prompt_text = "Report back"
+
+[node name="Marker" type="Polygon2D" parent="ReturnNPC"]
+polygon = PackedVector2Array(-10, -10, 10, -10, 10, 10, -10, 10)
+color = Color(0.7, 0.85, 0.38, 1)
+
+[node name="Herbalist" type="Area2D" parent="."]
+position = Vector2(210, 170)
+script = ExtResource("5")
+dialogue_lines = PackedStringArray("Take these meadow herbs to calm your nerves.", "You earn a few coins for helping sort them.")
+grants_herb_sidequest = true
+prompt_text = "Help the herbalist"
+
+[node name="Marker" type="Polygon2D" parent="Herbalist"]
+polygon = PackedVector2Array(-10, -10, 10, -10, 10, 10, -10, 10)
+color = Color(0.32, 0.74, 0.44, 1)
+
+[node name="Artisan" type="Area2D" parent="."]
+position = Vector2(610, 160)
+script = ExtResource("5")
+dialogue_lines = PackedStringArray("This charm still holds a little light.", "Wear it and strike true.")
+grants_charm_sidequest = true
+prompt_text = "Visit the artisan"
+
+[node name="Marker" type="Polygon2D" parent="Artisan"]
+polygon = PackedVector2Array(-10, -10, 10, -10, 10, 10, -10, 10)
+color = Color(0.65, 0.52, 0.88, 1)
+
+[node name="Merchant" type="Area2D" parent="."]
+position = Vector2(680, 340)
+script = ExtResource("5")
+dialogue_lines = PackedStringArray("One potion for six gold.", "Travel prepared.")
+acts_as_shop = true
+prompt_text = "Buy potion"
+
+[node name="Marker" type="Polygon2D" parent="Merchant"]
+polygon = PackedVector2Array(-10, -10, 10, -10, 10, 10, -10, 10)
+color = Color(0.92, 0.58, 0.2, 1)
+
+[node name="ForestGate" type="Area2D" parent="."]
+position = Vector2(820, 300)
+script = ExtResource("6")
+target_scene_path = "res://scenes/world/field.tscn"
+target_spawn_marker = "from_village"
+required_stage = "field_open"
+prompt_text = "Go to the field"
+
+[node name="Marker" type="Polygon2D" parent="ForestGate"]
+polygon = PackedVector2Array(-14, -22, 14, -22, 14, 22, -14, 22)
+color = Color(0.16, 0.22, 0.14, 0.8)
+
+[node name="HUD" parent="." instance=ExtResource("2")]
+
+[node name="DialogueBox" parent="." instance=ExtResource("3")]
+
+[node name="InteractionHint" type="Label" parent="."]
+offset_left = 16.0
+offset_top = 500.0
+offset_right = 340.0
+offset_bottom = 528.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+text = ""
+visible = false

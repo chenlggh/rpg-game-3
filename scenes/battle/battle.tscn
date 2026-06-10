@@ -1,0 +1,110 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/battle/battle_controller.gd" id="1"]
+
+[node name="Battle" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1")
+
+[node name="Background" type="ColorRect" parent="."]
+offset_right = 960.0
+offset_bottom = 540.0
+color = Color(0.14, 0.17, 0.2, 1)
+
+[node name="EnemyPanel" type="Panel" parent="."]
+unique_name_in_owner = true
+offset_left = 568.0
+offset_top = 64.0
+offset_right = 856.0
+offset_bottom = 248.0
+
+[node name="EnemyCore" type="ColorRect" parent="EnemyPanel"]
+offset_left = 54.0
+offset_top = 30.0
+offset_right = 232.0
+offset_bottom = 154.0
+color = Color(0.56, 0.24, 0.24, 1)
+
+[node name="EnemyCrown" type="Polygon2D" parent="EnemyPanel"]
+position = Vector2(143, 40)
+polygon = PackedVector2Array(-50, 10, -20, -12, 0, 8, 22, -16, 48, 10)
+color = Color(0.81, 0.72, 0.42, 1)
+
+[node name="ArenaLabel" type="Label" parent="."]
+offset_left = 96.0
+offset_top = 40.0
+offset_right = 400.0
+offset_bottom = 64.0
+text = "Ruin Edge"
+
+[node name="EnemyLabel" type="Label" parent="."]
+unique_name_in_owner = true
+offset_left = 96.0
+offset_top = 72.0
+offset_right = 520.0
+offset_bottom = 112.0
+
+[node name="BattleHintLabel" type="Label" parent="."]
+unique_name_in_owner = true
+offset_left = 96.0
+offset_top = 100.0
+offset_right = 520.0
+offset_bottom = 140.0
+autowrap_mode = 2
+
+[node name="StatusLabel" type="Label" parent="."]
+unique_name_in_owner = true
+offset_left = 96.0
+offset_top = 150.0
+offset_right = 856.0
+offset_bottom = 220.0
+autowrap_mode = 2
+
+[node name="ActionPanel" type="Panel" parent="."]
+offset_left = 72.0
+offset_top = 286.0
+offset_right = 824.0
+offset_bottom = 394.0
+
+[node name="AttackButton" type="Button" parent="ActionPanel"]
+unique_name_in_owner = true
+offset_left = 24.0
+offset_top = 34.0
+offset_right = 184.0
+offset_bottom = 74.0
+text = "Attack"
+
+[node name="SkillAButton" type="Button" parent="ActionPanel"]
+unique_name_in_owner = true
+offset_left = 200.0
+offset_top = 34.0
+offset_right = 360.0
+offset_bottom = 74.0
+text = "Arc Slash"
+
+[node name="SkillBButton" type="Button" parent="ActionPanel"]
+unique_name_in_owner = true
+offset_left = 376.0
+offset_top = 34.0
+offset_right = 536.0
+offset_bottom = 74.0
+text = "Focus Burst"
+
+[node name="PotionButton" type="Button" parent="ActionPanel"]
+unique_name_in_owner = true
+offset_left = 552.0
+offset_top = 34.0
+offset_right = 712.0
+offset_bottom = 74.0
+text = "Potion"
+
+[node name="FooterLabel" type="Label" parent="."]
+offset_left = 96.0
+offset_top = 424.0
+offset_right = 856.0
+offset_bottom = 470.0
+text = "A short battle, a long road home."
+autowrap_mode = 2

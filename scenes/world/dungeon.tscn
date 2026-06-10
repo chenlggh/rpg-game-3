@@ -1,0 +1,118 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/world/world_controller.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://scenes/ui/dialogue_box.tscn" id="3"]
+[ext_resource type="Script" path="res://scripts/world/player_controller.gd" id="4"]
+[ext_resource type="Script" path="res://scripts/world/interactables/enemy_encounter.gd" id="5"]
+
+[node name="Dungeon" type="Node2D"]
+script = ExtResource("1")
+
+[node name="Ground" type="ColorRect" parent="."]
+offset_right = 960.0
+offset_bottom = 540.0
+color = Color(0.25, 0.28, 0.34, 1)
+
+[node name="OuterWallTop" type="ColorRect" parent="."]
+offset_right = 960.0
+offset_bottom = 72.0
+color = Color(0.16, 0.18, 0.22, 1)
+
+[node name="OuterWallBottom" type="ColorRect" parent="."]
+offset_top = 468.0
+offset_right = 960.0
+offset_bottom = 540.0
+color = Color(0.16, 0.18, 0.22, 1)
+
+[node name="LeftChamber" type="ColorRect" parent="."]
+offset_left = 86.0
+offset_top = 130.0
+offset_right = 290.0
+offset_bottom = 392.0
+color = Color(0.2, 0.23, 0.29, 1)
+
+[node name="MidHall" type="ColorRect" parent="."]
+offset_left = 324.0
+offset_top = 170.0
+offset_right = 582.0
+offset_bottom = 354.0
+color = Color(0.21, 0.24, 0.3, 1)
+
+[node name="BossDais" type="ColorRect" parent="."]
+offset_left = 662.0
+offset_top = 138.0
+offset_right = 882.0
+offset_bottom = 382.0
+color = Color(0.3, 0.21, 0.23, 1)
+
+[node name="PillarA" type="ColorRect" parent="."]
+offset_left = 344.0
+offset_top = 116.0
+offset_right = 376.0
+offset_bottom = 176.0
+color = Color(0.42, 0.45, 0.49, 1)
+
+[node name="PillarB" type="ColorRect" parent="."]
+offset_left = 532.0
+offset_top = 116.0
+offset_right = 564.0
+offset_bottom = 176.0
+color = Color(0.42, 0.45, 0.49, 1)
+
+[node name="TorchGlowLeft" type="ColorRect" parent="."]
+offset_left = 648.0
+offset_top = 188.0
+offset_right = 680.0
+offset_bottom = 220.0
+color = Color(0.82, 0.52, 0.22, 1)
+
+[node name="TorchGlowRight" type="ColorRect" parent="."]
+offset_left = 860.0
+offset_top = 188.0
+offset_right = 892.0
+offset_bottom = 220.0
+color = Color(0.82, 0.52, 0.22, 1)
+
+[node name="AltarCore" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, -26, 22, 0, 0, 26, -22, 0)
+color = Color(0.78, 0.26, 0.28, 1)
+position = Vector2(760, 260)
+
+[node name="DungeonTitle" type="Label" parent="."]
+offset_left = 32.0
+offset_top = 20.0
+offset_right = 224.0
+offset_bottom = 48.0
+text = "Silent Ruin"
+
+[node name="Player" type="CharacterBody2D" parent="."]
+position = Vector2(120, 260)
+script = ExtResource("4")
+
+[node name="Body" type="Polygon2D" parent="Player"]
+polygon = PackedVector2Array(-12, -14, 12, -14, 12, 14, -12, 14)
+color = Color(0.24, 0.35, 0.78, 1)
+
+[node name="BossEncounter" type="Area2D" parent="."]
+position = Vector2(760, 260)
+script = ExtResource("5")
+enemy_id = "warden"
+prompt_text = "Challenge boss"
+
+[node name="Marker" type="Polygon2D" parent="BossEncounter"]
+polygon = PackedVector2Array(-14, -14, 14, -14, 14, 14, -14, 14)
+color = Color(0.76, 0.2, 0.22, 1)
+
+[node name="HUD" parent="." instance=ExtResource("2")]
+
+[node name="DialogueBox" parent="." instance=ExtResource("3")]
+
+[node name="InteractionHint" type="Label" parent="."]
+offset_left = 16.0
+offset_top = 500.0
+offset_right = 340.0
+offset_bottom = 528.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+text = ""
+visible = false
